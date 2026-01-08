@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Kurobuta Sauna</title>
+    <meta name="description" content="黒豚サウナーが整いを求めて冒険する横スクロールアクションゲーム">
+    <link rel="stylesheet" href="style.css">
+    <!-- Retro Pixel Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="game-container">
+        <!-- Retro Scanline Overlay -->
+        <div class="scanlines"></div>
+
+        <canvas id="gameCanvas"></canvas>
+
+        <div id="ui-overlay">
+            <div class="hud-top-row">
+                <div class="hud-item">
+                    <span class="hud-label">SCORE</span>
+                    <span id="score-display">000000</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">COINS</span>
+                    <span id="totonoi-display">x 00</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">World</span>
+                    <span id="world-display">1-1</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">TIME</span>
+                    <span id="timer-display">000</span>
+                </div>
+            </div>
+
+            <div id="zone-display" class="hidden">START ZONE</div>
+
+            <!-- Health/Totonoi visualized as hearts or stamina below top bar if needed, 
+                 but keeping it clean for now, maybe add hearts next to Score? Or make it classic -->
+            <div id="hp-container">
+                <span class="hud-label">HP</span>
+                <div id="hp-bar">
+                    <div class="hp-segment filled"></div>
+                    <div class="hp-segment filled"></div>
+                    <div class="hp-segment filled"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="message-overlay" class="hidden">
+            <div class="message-box">
+                <h1 id="message-title">COURSE CLEAR!</h1>
+                <p id="message-subtitle">TOTONOI COMPLETED</p>
+                <div id="result-panel">
+                    <div class="result-row"><span>TIME BONUS</span><span id="result-time">000</span></div>
+                    <div class="result-row"><span>COIN BONUS</span><span id="result-bonus">000</span></div>
+                    <div class="result-total"><span>TOTAL</span><span id="result-rating">000000</span></div>
+                </div>
+                <button id="restart-btn" class="pixel-btn">TRY AGAIN</button>
+            </div>
+        </div>
+
+        <div id="start-screen">
+            <div class="title-area">
+                <h1 class="game-logo">SUPER<br><span class="highlight">KUROBUTA</span><br>SAUNA</h1>
+                <p class="copyright">© 2024 KUROBUTA NINTEN</p>
+            </div>
+
+            <div class="menu-area">
+                <p class="blink">PUSH SPACE KEY</p>
+            </div>
+
+            <div class="goal-info-pixel">
+                <p>HOW TO PLAY</p>
+                <div class="icons-row">
+                    <span>🐷</span> <span>→</span> <span>🔥</span> <span>→</span> <span>💧</span> <span>→</span>
+                    <span>🚩</span>
+                </div>
+            </div>
+
+            <div class="controls-info-pixel">
+                <p>--- 操作方法 ---</p>
+                <p>移動: [←][→]</p>
+                <p>ジャンプ: [SPACE] (3段可)</p>
+                <p>攻撃: [Z] (赤/青豚時)</p>
+            </div>
+
+            <button id="bgm-toggle" class="pixel-btn-small">🔊 BGM ON</button>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+
+</html>
